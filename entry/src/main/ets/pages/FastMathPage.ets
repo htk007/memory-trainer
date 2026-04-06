@@ -1,4 +1,5 @@
 import { FastMathViewModel } from '../viewmodel/FastMathViewModel'
+import { VibratorUtil } from '../util/VibratorUtil'
 
 @Component
 export struct FastMathPage {
@@ -6,6 +7,7 @@ export struct FastMathPage {
 
   @State private viewModel: FastMathViewModel = new FastMathViewModel(
     () => {
+      VibratorUtil.vibrateSuccess()
       this.feedbackMessage = '✅ Correct!'
       setTimeout(() => {
         this.feedbackMessage = ''
@@ -13,6 +15,7 @@ export struct FastMathPage {
       }, 1000)
     },
     () => {
+      VibratorUtil.vibrateError()
       this.feedbackMessage = '❌ Wrong! Restarting...'
       setTimeout(() => {
         this.feedbackMessage = ''
@@ -45,6 +48,7 @@ export struct FastMathPage {
         Row() {
           Button() {
             SymbolGlyph($r('sys.symbol.arrow_left'))
+              .fontColor([Color.White])
           }
           .height(27)
           .width(27)
@@ -54,7 +58,7 @@ export struct FastMathPage {
 
           Text('Fast Math')
             .fontSize(12)
-            .fontColor(Color.Black)
+            .fontColor(Color.White)
             .fontWeight(FontWeight.Bold)
             .margin({ left: 5 })
         }
@@ -63,14 +67,13 @@ export struct FastMathPage {
         if (this.feedbackMessage !== '') {
           Text(this.feedbackMessage)
             .fontSize(13)
-            .fontColor(Color.Black)
             .fontColor(Color.Gray)
             .margin({ bottom: 5 })
         }
 
         Text(this.viewModel.question)
           .fontSize(22)
-          .fontColor(Color.Black)
+          .fontColor(Color.White)
           .fontWeight(FontWeight.Medium)
           .margin({ bottom: 2 })
 
@@ -81,6 +84,7 @@ export struct FastMathPage {
       .padding({ top: 20, bottom: 20 })
       .height('100%')
       .width('100%')
+      .backgroundColor(Color.Black) // Dark background per Wearable Guidelines
     }.onReady((ctx: NavDestinationContext) => {
       this.pageStack = ctx.pathStack;
     })
