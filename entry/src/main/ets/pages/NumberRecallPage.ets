@@ -1,4 +1,5 @@
 import { NumberRecallViewModel } from '../viewmodel/NumberRecallViewModel'
+import { VibratorUtil } from '../util/VibratorUtil'
 
 @Component
 export struct NumberRecallPage {
@@ -6,6 +7,7 @@ export struct NumberRecallPage {
   @State private feedbackMessage: string = ''
   @State private viewModel: NumberRecallViewModel = new NumberRecallViewModel(
     () => {
+      VibratorUtil.vibrateSuccess()
       this.feedbackMessage = '✅ Correct!'
       setTimeout(() => {
         this.feedbackMessage = ''
@@ -16,6 +18,7 @@ export struct NumberRecallPage {
       }, 1000)
     },
     () => {
+      VibratorUtil.vibrateError()
       this.feedbackMessage = '❌ Wrong! Restarting...'
       setTimeout(() => {
         this.feedbackMessage = ''
@@ -42,6 +45,7 @@ export struct NumberRecallPage {
 
           Button() {
             Image($r('app.media.ic_arrow_left'))
+              .foregroundColor(Color.White)
           }
           .height(17)
           .width(17)
@@ -51,7 +55,7 @@ export struct NumberRecallPage {
 
           Text('Number Recall')
             .fontSize(12)
-            .fontColor(Color.Black)
+            .fontColor(Color.White)
             .fontWeight(FontWeight.Bold)
             .margin({ left: 5 })
         }
@@ -68,15 +72,15 @@ export struct NumberRecallPage {
         if (this.viewModel.showSequence) {
           Text(this.viewModel.sequence.join(''))
             .fontSize(23)
-            .fontColor(Color.Black)
+            .fontColor(Color.White)
             .fontWeight(FontWeight.Medium)
             .margin({ bottom: 10 })
         } else {
           Column() {
             TextInput({ placeholder: 'Enter number' })
               .width(100)
-              .fontColor(Color.Black)
-              .backgroundColor(Color.Grey)
+              .fontColor(Color.White)
+              .backgroundColor(Color.Gray)
               .fontSize(17)
               .textAlign(TextAlign.Center)
               .onChange((value: string) => {
@@ -99,6 +103,7 @@ export struct NumberRecallPage {
       .padding({ top: 20, bottom: 20 })
       .height('100%')
       .width('100%')
+      .backgroundColor(Color.Black) // Dark background per Wearable Guidelines
     }.onReady((ctx: NavDestinationContext) => {
       this.pageStack = ctx.pathStack;
     })

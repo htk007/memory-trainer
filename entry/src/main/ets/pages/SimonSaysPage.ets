@@ -1,6 +1,7 @@
 import { SimonSaysViewModel } from '../viewmodel/SimonSaysViewModel'
 import { promptAction } from '@kit.ArkUI'
 import { SimonColor } from '../model/SimonColor'
+import { VibratorUtil } from '../util/VibratorUtil'
 
 @Component
 export struct SimonSaysPage {
@@ -8,12 +9,14 @@ export struct SimonSaysPage {
 
   @State private viewModel: SimonSaysViewModel = new SimonSaysViewModel(
     () => {
+      VibratorUtil.vibrateSuccess()
       setTimeout(() => {
         this.viewModel.nextRound()
         this.showSequence()
       }, 800)
     },
     () => {
+      VibratorUtil.vibrateError()
       setTimeout(() => {
         this.viewModel.resetGame()
         this.showSequence()
@@ -38,6 +41,7 @@ export struct SimonSaysPage {
       )
       .onClick(() => {
         if (!this.viewModel.isShowingSequence) {
+          VibratorUtil.vibrateSuccess()
           this.viewModel.handleUserInput(color)
         }
       })
@@ -54,7 +58,7 @@ export struct SimonSaysPage {
 
           Button() {
             Image($r('app.media.ic_arrow_left'))
-              .foregroundColor(Color.Black)
+              .foregroundColor(Color.White)
           }
           .height(17)
           .width(17)
@@ -63,7 +67,7 @@ export struct SimonSaysPage {
           })
 
           Text('Simon Says')
-            .fontColor(Color.Black)
+            .fontColor(Color.White)
             .fontSize(12)
             .fontWeight(FontWeight.Bold)
             .margin({ left: 5 })
@@ -89,6 +93,7 @@ export struct SimonSaysPage {
       .height('100%')
       .width('100%')
       .padding({ top: 20, bottom: 20 })
+      .backgroundColor(Color.Black) // Dark background per Wearable Guidelines
     }.onReady((ctx: NavDestinationContext) => {
       this.pageStack = ctx.pathStack;
     })
